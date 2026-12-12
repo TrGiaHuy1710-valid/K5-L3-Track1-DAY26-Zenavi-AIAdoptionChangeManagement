@@ -26,6 +26,17 @@
 
 Nhân viên Hỗ trợ kỹ thuật L1 ở bước **soạn phản hồi (`W1`)** và **tóm tắt chuyển cấp (`W2`)** đã mở **Zenavi Support Copilot** để lấy bản nháp, nhưng sau đó vẫn phải tự mở lại kho tài liệu gốc để kiểm chứng và viết lại phần lớn câu trả lời thủ công; vào giờ cao điểm nhiều ticket, nhân viên bỏ qua Copilot để làm hoàn toàn theo cách cũ. *(Trạng thái số đo: `Chưa đo` tỷ lệ thực tế trên toàn đội — cần đo baseline trong 14 ngày đầu của lộ trình 0–30 ngày.)*
 
+### Hồ sơ bằng chứng và giới hạn
+
+| Bằng chứng | Trạng thái hiện tại | Cách kiểm tra lại trước khi mở rộng |
+|---|---|---|
+| Quan sát thao tác L1 ở W1/W2 | Đã ghi nhận về mặt quy trình: copy qua tab Copilot, tìm lại KB, viết lại và có xu hướng bỏ qua khi cao điểm | Ghi ngày quan sát, người quan sát, workflow và số ticket hợp lệ vào log ẩn danh |
+| Rà soát QA đầu ra AI | Chưa có mẫu định lượng đủ lớn; chưa có checklist 3 điểm trước can thiệp | QA lấy mẫu 20% ticket có dùng Copilot mỗi tuần và ghi M1, M2, M4 |
+| Baseline thời gian xử lý | Chưa đo | Xuất timestamp cho tối thiểu 50 ticket hợp lệ mỗi workflow trong 14 ngày đầu, tính riêng W1 và W2 |
+| Tỷ lệ bỏ qua Copilot khi cao điểm | Chưa đo | Gắn sự kiện “không dùng AI” vào log ca và đối chiếu với khung giờ/tải ticket |
+
+> Không dùng các nhận định trên như số liệu đại diện toàn đội. Nếu chưa có log hoặc phỏng vấn được phép, giữ trạng thái `Chưa đo` và chỉ dùng kế hoạch đo để ra quyết định.
+
 ---
 
 ## 2. Chẩn đoán 5 vùng
@@ -86,7 +97,7 @@ Nhân viên Hỗ trợ kỹ thuật L1 ở bước **soạn phản hồi (`W1`)*
 | Mã | Tên & Cấp chỉ số | Công thức & Đơn vị | Baseline | Target & Ngưỡng xấu | Dữ liệu đo (Cách tái kiểm) | Owner & Hành động khi xấu |
 |---|---|---|---|---|---|---|
 | **M1** | **Tỷ lệ nháp AI đạt checklist 3 điểm** *(Cấp sản phẩm)* | `(Số nháp AI ở W1/W2 đạt cả 3 tiêu chí kiểm tra / Tổng số nháp AI được tạo cho ticket hợp lệ) × 100%` | `Chưa đo` *(QA + L1 ghi nhận trên 50 ticket mẫu đầu trong 14 ngày đầu)* | **Target:** ≥ 75%<br>**Ngưỡng xấu:** < 60% | Bảng theo dõi QA mẫu + tick checklist trên ticket; tổng hợp hằng tuần. | **Owner:** KB Owner.<br>**Khi xấu:** Rà lại nguồn KB bị lỗi, tạm tắt gợi ý AI ở chủ đề hay sai, chỉnh mẫu prompt trong 7 ngày. |
-| **M2** | **Tỷ lệ ca lọt lỗi nghiêm trọng ra ngoài** *(Cấp sản phẩm · Rủi ro)* | `(Số ticket gửi phản hồi sai sự thật/sai chính sách từ nháp AI / Tổng số ticket có dùng AI trong kỳ) × 100%` | `Chưa đo` *(QA rà 20% mẫu ngẫu nhiên + toàn bộ ticket bị người dùng khiếu nại)* | **Target:** 0% (tối đa ≤ 1%)<br>**Ngưỡng xấu:** > 2% hoặc có ≥ 1 sự cố bảo mật/PII | Log QA hằng tuần + danh sách ticket gắn cờ khiếu nại. | **Owner:** Trưởng nhóm Support.<br>**Khi xấu:** Kích hoạt **Dừng ngay** việc dùng AI cho `W1`, chuyển toàn bộ về xử lý thủ công và kiểm điểm nguyên nhân. |
+| **M2** | **Tỷ lệ ca lọt lỗi nghiêm trọng ra ngoài** *(Cấp sản phẩm · Rủi ro)* | `(Số ticket gửi phản hồi sai sự thật/sai chính sách từ nháp AI / Tổng số ticket có dùng AI trong kỳ) × 100%` | `Chưa đo` *(QA rà 20% mẫu ngẫu nhiên + toàn bộ ticket bị người dùng khiếu nại)* | **Target:** 0% (chấp nhận tối đa ≤ 1%)<br>**Cảnh báo/Sửa:** > 1% đến 2%<br>**Ngưỡng Dừng:** > 2% hoặc có ≥ 1 sự cố bảo mật/PII | Log QA hằng tuần + danh sách ticket gắn cờ khiếu nại. | **Owner:** Trưởng nhóm Support.<br>**Khi cảnh báo:** tăng rà mẫu và sửa KB/prompt, chưa mở rộng. **Khi Dừng:** tắt AI cho `W1`, chuyển thủ công và kiểm điểm nguyên nhân. |
 | **M3** | **Thời gian xử lý trung vị (W1, W2)** *(Cấp workflow)* | `Trung vị thời gian (phút) từ lúc L1 nhận ticket đến khi chuyển trạng thái Resolved (W1) hoặc Escalated (W2)` | `Chưa đo` *(Xuất timestamp từ hệ thống ticket trên ≥ 50 ca hợp lệ/workflow trong 14 ngày đầu)* | **Target:** Giảm ≥ 20% so với baseline<br>**Ngưỡng xấu:** Tăng > 10% so với baseline | Timestamp `Assigned_At` và `Resolved_At` / `Escalated_At` trên hệ thống ticket; tách riêng `W1`, `W2`. | **Owner:** Trưởng nhóm Support.<br>**Khi xấu:** Kiểm tra bước gây chậm (do AI dẫn nguồn khó đọc hay L1 phải sửa nhiều) để thu hẹp lại chỉ áp dụng `W2`. |
 | **M4** | **Tỷ lệ ticket phải làm lại / phản hồi bổ sung** *(Cấp workflow · Chất lượng)* | `(Số ticket W1 bị mở lại trong 48h hoặc phiếu W2 bị L2 trả về do thiếu thông tin / Tổng số ticket W1+W2 hợp lệ) × 100%` | `Chưa đo` *(Đo cùng kỳ 14 ngày baseline trên hệ thống ticket)* | **Target:** Không tăng (≤ baseline) hoặc giảm ≥ 15%<br>**Ngưỡng xấu:** Tăng > 5 điểm % so với baseline | Trạng thái `Reopened` / `Returned_by_L2` trên hệ thống ticket, chốt số cuối mỗi tuần. | **Owner:** QA & Trưởng nhóm Support.<br>**Khi xấu:** Bắt buộc kiểm tra chéo 100% nháp AI trước khi gửi trong 1 tuần; nếu không giảm thì dừng pilot `W1`. |
 
