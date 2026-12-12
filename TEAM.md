@@ -9,14 +9,14 @@
 
 | STT | Họ và tên | MSSV | Vai trò | Phân công |
 |---:|---|---|---|---|
-| 1 | Trịnh Gia Huy | [Cần điền MSSV] | Nhóm trưởng · Điều phối & Đo lường/Quyết định | Khóa phạm vi & điều phối tiến độ; hoàn thiện Khối B (chỉ số, ngưỡng, luật Tiếp tục/Sửa/Dừng) trong `report/dashboard-v2.md`; viết `report/decision-memo.md`; cập nhật `README.md`, rà rubric và nộp link fork. |
+| 1 | Trịnh Gia Huy | 2A202603924 | Nhóm trưởng · Điều phối & Đo lường/Quyết định | Khóa phạm vi & điều phối tiến độ; hoàn thiện Khối B (chỉ số, ngưỡng, luật Tiếp tục/Sửa/Dừng) trong `report/dashboard-v2.md`; viết `report/decision-memo.md`; cập nhật `README.md`, rà rubric và nộp link fork. |
 | 2 | Nguyễn Thành Tâm | 2A202603933 | Thành viên · Workflow & Bằng chứng/QA | Quét 5 vùng chẩn đoán, tổng hợp/ẩn danh bằng chứng cho `A1`/`A2` và chọn framework; hoàn thiện Khối A, luồng AS-IS/TO-BE, kiểm soát 3 thời điểm, bàn giao & lộ trình 30–60–90 trong `report/dashboard-v2.md`; phản biện chéo. |
 
 ## INDIVIDUAL — Đóng góp của từng thành viên
 
 Thêm một mục cho mỗi người trong bảng, kể cả nhóm trưởng. Ghi việc thực tế đã làm, không chỉ chép lại phân công ban đầu. Không cần tạo tệp riêng cho từng người.
 
-### TrinhGiaHuy-[MSSV]
+### TrinhGiaHuy-2A202603924
 
 - **Công việc đã làm:** Khóa phạm vi bài toán (Zenavi Support Copilot cho nhóm Hỗ trợ kỹ thuật L1, `W1`–`W3`), thiết kế Khối B (`M1`–`M4` ở cả cấp sản phẩm và cấp workflow), xây dựng luật quyết định `Tiếp tục / Sửa / Dừng` và soạn `report/decision-memo.md` khớp với dashboard; cập nhật liên kết bài nộp trong `README.md`.
 - **Minh chứng:** `report/dashboard-v2.md` (Mục 1, Mục 6), `report/decision-memo.md`, `README.md`.
