@@ -18,12 +18,12 @@ Thêm một mục cho mỗi người trong bảng, kể cả nhóm trưởng. Gh
 
 ### TrinhGiaHuy-[MSSV]
 
-- **Công việc đã làm:** [Cập nhật sau khi hoàn thành]
-- **Minh chứng:** [Cập nhật tệp, mục trong dashboard/memo hoặc commit]
-- **Điều đã học:** [Cập nhật sau khi hoàn thành]
+- **Công việc đã làm:** Khóa phạm vi bài toán (Zenavi Support Copilot cho nhóm Hỗ trợ kỹ thuật L1, `W1`–`W3`), thiết kế Khối B (`M1`–`M4` ở cả cấp sản phẩm và cấp workflow), xây dựng luật quyết định `Tiếp tục / Sửa / Dừng` và soạn `report/decision-memo.md` khớp với dashboard; cập nhật liên kết bài nộp trong `README.md`.
+- **Minh chứng:** `report/dashboard-v2.md` (Mục 1, Mục 6), `report/decision-memo.md`, `README.md`.
+- **Điều đã học:** Không dùng lượt mở công cụ AI để kết luận thành công; phải có đủ hai cấp chỉ số, kế hoạch đo rõ ràng cho số `Chưa đo` và ưu tiên ngưỡng chất lượng/rủi ro cao hơn tốc độ.
 
 ### NguyenThanhTam-2A202603933
 
-- **Công việc đã làm:** [Cập nhật sau khi hoàn thành]
-- **Minh chứng:** [Cập nhật tệp, mục trong dashboard/memo hoặc commit]
-- **Điều đã học:** [Cập nhật sau khi hoàn thành]
+- **Công việc đã làm:** Thực hiện quét 5 vùng chẩn đoán, tách triệu chứng khỏi 2 nguyên nhân gốc (`A1`, `A2`) kèm bằng chứng/hạn chế, chọn framework (Mollick & Chuỗi kiểm soát tin cậy), dựng Khối A, bảng đối chiếu `AS-IS / TO-BE`, kiểm soát tin cậy 3 thời điểm, tuyến bàn giao/đường lui và lộ trình 30–60–90 ngày trong `report/dashboard-v2.md`.
+- **Minh chứng:** `report/dashboard-v2.md` (Mục 2, Mục 3, Mục 4, Mục 5), `TEAM.md`.
+- **Điều đã học:** Tách rõ bước tạo nháp (`Delegated`) với phê duyệt (`Just Me`), thiết kế đường lui khi AI thiếu căn cứ và kiểm soát trước–trong–sau quan trọng hơn việc chỉ đào tạo thêm cho người dùng.
